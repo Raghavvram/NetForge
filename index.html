@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NetForge — Network Canvas</title>
+<meta name="description" content="Design and simulate networks in your browser: drag, cable, ping.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%237c5cff'/><path d='M9 23V9l14 14V9' stroke='white' stroke-width='3' fill='none'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<svg id="canvas" aria-label="Network canvas">
+  <g id="world"><g id="grid"></g><g id="zones"></g><g id="links"></g><g id="nodes"></g><g id="packets"></g></g>
+  <rect id="marquee" hidden></rect>
+</svg>
+
+<header class="glass" id="topbar">
+  <div class="brand"><span class="logo">N</span><b>NetForge</b></div>
+  <nav id="menubar" aria-label="Menu bar"></nav>
+  <input id="projectName" aria-label="Project name" spellcheck="false">
+  <div class="sep"></div>
+  <button data-act="undo" data-tip="Undo (Ctrl+Z)" data-icon="undo"></button>
+  <button data-act="redo" data-tip="Redo (Ctrl+Y)" data-icon="redo"></button>
+  <div class="sep"></div>
+  <button data-act="autoip" class="primary" data-tip="Assign IPs and gateways automatically" data-icon="wand"><span>Auto IP</span></button>
+  <button data-act="pingall" data-tip="Test every host pair" data-icon="pulse"><span>Ping all</span></button>
+  <button data-act="health" data-tip="Find problems" data-icon="shield"></button>
+  <div class="sep"></div>
+  <button data-act="templates" data-tip="Templates" data-icon="layers"></button>
+  <button data-act="share" data-tip="Copy share link" data-icon="share"></button>
+  <button data-act="export" data-tip="Export / Import" data-icon="download"></button>
+  <button data-act="theme" data-tip="Light / dark" data-icon="moon"></button>
+  <button data-act="palette" data-tip="Command palette (Ctrl+K)" data-icon="search"></button>
+</header>
+
+<button class="glass" id="libOpen" data-act="sidebar" title="Show devices (B)" aria-label="Show device sidebar">›</button>
+<aside class="glass" id="library"><div class="libhead"><h4>Drag onto canvas</h4><button data-act="sidebar" title="Hide sidebar (B)" aria-label="Hide device sidebar">‹</button></div><div id="devices"></div></aside>
+
+<nav class="glass" id="tools">
+  <button data-tool="select" data-tip="Select (V)" data-icon="cursor" class="active"></button>
+  <button data-tool="pan" data-tip="Pan (H / hold Space)" data-icon="hand"></button>
+  <button data-tool="cable" data-tip="Cable (C)" data-icon="cable"></button>
+  <button data-tool="ping" data-tip="Ping (P)" data-icon="send"></button>
+  <button data-tool="zone" data-tip="Draw zone (Z)" data-icon="zone"></button>
+  <div class="sep"></div>
+  <select id="cableType" aria-label="Cable type">
+    <option value="auto">Auto cable</option><option value="copper">Copper</option><option value="fiber">Fiber</option>
+    <option value="serial">Serial</option><option value="wireless">Wireless</option>
+  </select>
+  <div class="sep"></div>
+  <button data-act="zoomout" data-tip="Zoom out" data-icon="minus"></button>
+  <button data-act="fit" id="zoomLabel" data-tip="Fit to screen (F)">100%</button>
+  <button data-act="zoomin" data-tip="Zoom in" data-icon="plus"></button>
+  <button data-act="iso" data-tip="2D / isometric (I)" data-icon="cube"><span>3D</span></button>
+</nav>
+
+<aside class="glass" id="inspector" hidden></aside>
+
+<section class="glass" id="console">
+  <div id="resizer" title="Drag to resize" aria-hidden="true"></div>
+  <div class="tabs">
+    <button data-tab="log" class="active">Events</button><button data-tab="cli">Terminal</button>
+    <span id="stats"></span><button data-act="fontdown" aria-label="Smaller text" title="Smaller text">A−</button><button data-act="fontup" aria-label="Larger text" title="Larger text">A+</button><button data-act="maxterm" aria-label="Maximize panel" title="Maximize (T)">⛶</button><button data-act="collapse" data-icon="chevron" aria-label="Collapse"></button>
+  </div>
+  <div id="log" class="pane"></div>
+  <div id="cli" class="pane" hidden><div id="cliOut"></div>
+    <label><span id="prompt">&gt;</span><input id="cliIn" spellcheck="false" autocomplete="off" aria-label="Terminal command"></label></div>
+</section>
+
+<canvas id="minimap" class="glass" width="400" height="260" aria-label="Minimap"></canvas>
+<div id="hint" class="glass" hidden></div>
+<div id="empty"><h1>Build your network.<br><em>Watch it come alive.</em></h1>
+  <p>Drag a device from the library, or start from a template.</p>
+  <button class="primary" data-act="templates">Browse templates</button></div>
+<div id="modal" hidden><div class="glass box"></div></div>
+<div id="toasts" aria-live="polite"></div>
+<input type="file" id="file" accept=".json" hidden>
+<script src="js/engine.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/cli.js"></script>
+<script src="js/app.js"></script>
+<script src="js/menu.js"></script>
+</body>
+</html>
